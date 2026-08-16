@@ -60,9 +60,16 @@ export default function App() {
   // Route change listener to check for `/admin` or `/host` or hash route
   useEffect(() => {
     const handleRouteChange = () => {
-      const path = window.location.pathname;
-      const hash = window.location.hash;
-      if (path === "/admin" || path === "/host" || hash === "#/admin" || hash === "#/host") {
+      const path = window.location.pathname.toLowerCase();
+      const hash = window.location.hash.toLowerCase();
+      if (
+        path.endsWith("/admin") || 
+        path.endsWith("/admin/") || 
+        path.endsWith("/host") || 
+        path.endsWith("/host/") || 
+        hash.includes("admin") || 
+        hash.includes("host")
+      ) {
         setActiveTab("admin");
       }
     };
